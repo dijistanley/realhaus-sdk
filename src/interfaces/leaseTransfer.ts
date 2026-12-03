@@ -22,6 +22,8 @@ export interface ILeaseTransferRequest {
   leaseId: string;
   ownerId: string;
   fromTenantId: string;
+  /** The outgoing tenant's first name, so the other parties can name them. */
+  fromTenantFirstname?: string;
   toTenantId?: string;
   toTenantEmail: string;
   toTenantFirstname: string;
