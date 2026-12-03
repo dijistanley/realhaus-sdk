@@ -34,6 +34,7 @@ export * from './interfaces/identityVerification';
 export * from './interfaces/description';
 export * from './interfaces/lease';
 export * from './interfaces/leaseAgreement';
+export * from './interfaces/leaseTransfer';
 export * from './interfaces/message';
 export * from './interfaces/property';
 export * from './interfaces/rentApplication';

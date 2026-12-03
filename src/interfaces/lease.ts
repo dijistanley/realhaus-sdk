@@ -9,6 +9,7 @@ import {
   LeaseRequestDocStatus,
   AutoDebitSetupStatus,
   RentInsuranceStatus,
+  LeaseTerminationReason,
 } from '../enums/lease';
 import { IDescription } from './description';
 import { IDocument, IEntity } from './entity';
@@ -87,6 +88,20 @@ export interface ILeaseAgreement {
   leaseTemplateVersion?: string;
   terminatedOn?: number;
   cancelledOn?: number;
+  terminationReason?: LeaseTerminationReason;
+  /** Set on the successor lease created by a lease transfer. */
+  transferredFromLeaseId?: string;
+  /** Set on the original lease once a transfer completes. */
+  transferredToLeaseId?: string;
+  /** Deposit is assigned from this lease, so no new deposit bill is created. */
+  securityDepositCarriedFrom?: string;
+  /** Tenants who leave the lease on a given date (backup tenant after a transfer). */
+  tenantReleases?: ILeaseTenantRelease[];
+}
+
+export interface ILeaseTenantRelease {
+  tenantId: string;
+  releaseOn: number;
 }
 export type IdLeaseAgreement = IEntity & ILeaseAgreement;
 

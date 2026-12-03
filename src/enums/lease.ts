@@ -80,3 +80,21 @@ export enum AutoDebitSetupStatus {
   COMPLETED = 'Completed',
   FAILED = 'Failed',
 }
+
+export enum LeaseTerminationReason {
+  TRANSFERRED = 'transferred',
+}
+
+export enum LeaseTransferStatus {
+  REQUESTED = 'requested',
+  AWAITING_SIGNATURES = 'awaiting-signatures',
+  COMPLETED = 'completed',
+  DECLINED = 'declined',
+  CANCELLED = 'cancelled',
+  EXPIRED = 'expired',
+}
+
+export enum LeaseTransferReleaseMode {
+  FULL_RELEASE = 'full-release',
+  BACKUP_UNTIL = 'backup-until',
+}
