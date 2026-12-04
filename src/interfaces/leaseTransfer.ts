@@ -41,5 +41,9 @@ export interface ILeaseTransferRequest {
   /** Sign-offs on the assignment document: outgoing tenant, incoming tenant and landlord. */
   assignmentSignatures: ILeaseSignature[];
   conditionReportAcknowledgedAt?: number;
+  /** The listing of the lease, so the person taking over can apply to it. */
+  listingId?: string;
+  /** When the landlord asked the person taking over to submit a rent application. */
+  applicationRequestedAt?: number;
 }
 export type IdLeaseTransferRequest = IEntity & ILeaseTransferRequest;
