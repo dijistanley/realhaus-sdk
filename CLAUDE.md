@@ -15,6 +15,7 @@ src/
   constants/        # Lookup tables and constant values
   enums/            # TypeScript enum definitions
   interfaces/       # TypeScript interface definitions
+  utils/            # Shared rules as pure functions (Auto-Pay, bill payment), used by web, mobile and server
 dist/               # Compiled output (generated, do not edit)
 ```
 
@@ -50,6 +51,7 @@ npm run prepare  # Runs build automatically before publish
 - **Composite types**: Use `&` intersections and `Omit<>` to compose derived types
 - **Discriminated unions**: Enums as type discriminators in interfaces
 - **No classes** — this is a pure type/interface library; do not add runtime logic unless necessary
+- **Shared rules go in `utils/`**: a rule the web app, the mobile app and the server must all answer the same way (who may pay a bill, which payment methods show, Auto-Pay status) lives here as a pure function with no dependencies, instead of being copied into each app. Tests for them live in the consuming apps (this repo has no test framework).
 - **Enums in interface files**: Some enums are defined directly in `interfaces/` files rather than `enums/` when tightly coupled to that domain (e.g. `IncomeType`, `ProofOfOccupationType`, `IdentityType` in `interfaces/user.ts`)
 
 ### Adding New Types
@@ -68,6 +70,7 @@ The SDK covers these core domains:
 | Lease Agreements | `interfaces/lease.ts`, `interfaces/leaseAgreement.ts`, `enums/lease.ts`, `constants/lease.ts` |
 | Rent Applications | `interfaces/rentApplication.ts`, `enums/rentApplication.ts` |
 | Wallet & Transactions | `interfaces/wallet.ts`, `enums/wallet.ts` |
+| Auto-Pay & bill payment rules | `utils/autoPay.ts`, `utils/billPayment.ts` |
 | Banking / Stripe PAD | `interfaces/bankAccount.ts`, `enums/bankAccount.ts` |
 | Credit Reports | `interfaces/creditReport.ts`, `enums/creditScore.ts` |
 | Identity Verification | `interfaces/identityVerification.ts`, `enums/identityVerification.ts` |
