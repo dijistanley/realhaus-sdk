@@ -54,3 +54,4 @@ export * from './interfaces/creditReportSeats';
  */
 export * from './utils/autoPay';
 export * from './utils/billPayment';
+export * from './utils/leaseDetails';
