@@ -56,3 +56,4 @@ export * from './utils/autoPay';
 export * from './utils/billPayment';
 export * from './utils/leaseDetails';
 export * from './utils/accountSetup';
+export * from './utils/payouts';

@@ -210,6 +210,25 @@ export const rentDueText = (value?: RentDueDay | number | string): string => {
   return `Due on the ${day}${suffix}`;
 };
 
+/** When rent is due, in the lease's own words: "first of month", "end of month" or "15 of month". */
+export const rentDueDayText = (value?: RentDueDay | number): string => {
+  if (!value || value === RentDueDay.FIRST_OF_MONTH) return 'first of month';
+  if (value === RentDueDay.END_OF_MONTH) return 'end of month';
+  return `${value} of month`;
+};
+
+/** A lease's address on one line: "4B 100 Main St, Calgary, AB". */
+export const leaseAddressLine = (address?: {
+  unit?: string;
+  streetAddress?: string;
+  city?: string;
+  province?: string;
+}): string => {
+  if (!address) return '';
+  const line1 = [address.unit, address.streetAddress].filter(Boolean).join(' ');
+  return [line1, address.city, address.province].filter(Boolean).join(', ');
+};
+
 /** What happens when the lease reaches its end date, in a few words. */
 export const leaseEndActionText = (action?: LeaseEndAction): string | undefined => {
   switch (action) {
