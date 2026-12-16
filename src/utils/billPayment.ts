@@ -1,5 +1,6 @@
 import { IBill } from '../interfaces/bill';
 import { IAutoPayLease, payerOwnsPAD } from './autoPay';
+import { formatCurrency } from './leaseDetails';
 
 /**
  * Bill payment rules shared by the web app and the mobile app: who may pay a bill, which methods
@@ -70,6 +71,22 @@ export const billPaymentMethods = (input: {
     INTERAC: vendors['INTERAC'] !== undefined && flags.paymentOptionInteracEnabled !== false,
   };
 };
+
+/** The most one payment may be when the `max-transaction-amount` flag isn't set. */
+export const DEFAULT_MAX_TRANSACTION_AMOUNT = 1500;
+
+/** The most one payment may be: the `max-transaction-amount` flag, or the default. */
+export const paymentAmountLimit = (maxTransactionAmount?: unknown): number => {
+  const flag = Number(maxTransactionAmount);
+  return flag > 0 ? flag : DEFAULT_MAX_TRANSACTION_AMOUNT;
+};
+
+/** An amount over the limit. A missing or zero amount never is. */
+export const exceedsPaymentLimit = (amount: number | string | undefined, limit: number): boolean =>
+  !!amount && Number(amount) > limit;
+
+export const paymentLimitMessage = (limit: number) =>
+  `Amount cannot exceed ${formatCurrency(limit)}`;
 
 /** The most a card surcharge may be, under the card networks' Canadian rules. */
 export const MAX_CARD_SURCHARGE_RATE = 0.024;
