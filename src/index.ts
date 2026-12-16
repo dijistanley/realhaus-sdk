@@ -48,3 +48,12 @@ export * from './interfaces/mail';
 export * from './enums/coupon';
 export * from './interfaces/coupon';
 export * from './interfaces/creditReportSeats';
+
+/**
+ * Export shared rules (pure functions, no dependencies)
+ */
+export * from './utils/autoPay';
+export * from './utils/billPayment';
+export * from './utils/leaseDetails';
+export * from './utils/accountSetup';
+export * from './utils/payouts';
