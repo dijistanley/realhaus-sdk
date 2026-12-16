@@ -1,8 +1,16 @@
-import { AutoDebitSetupStatus, LeaseAgreementStatus, LeaseEndAction, RentDueDay } from '../enums/lease';
+import {
+  AddedLeaseAgreementDocument,
+  AutoDebitSetupStatus,
+  LeaseAgreementStatus,
+  LeaseEndAction,
+  LeaseTerminationReason,
+  RentDueDay,
+} from '../enums/lease';
 import { TransactionStatus } from '../enums/wallet';
 import { Vendors } from '../enums/bankAccount';
 import { BillStatus, BillType, IBill } from '../interfaces/bill';
 import { ITransactionLog } from '../interfaces/wallet';
+import { ILeaseReviewTermView } from '../interfaces/rating';
 import { StatusInfo, StatusTone } from './autoPay';
 
 /**
@@ -109,6 +117,19 @@ export const leaseStatus = (
       return { label: 'Unknown', tone: 'neutral' };
   }
 };
+
+/**
+ * The lease's status in the lease details header. A lease that ended because it was transferred to
+ * a new tenant says so, rather than just "Ended".
+ */
+export const leaseHeaderStatus = (
+  lease: ILeaseStatusInput & { terminationReason?: LeaseTerminationReason },
+  now?: number,
+): StatusInfo =>
+  lease.status === LeaseAgreementStatus.TERMINATED &&
+  lease.terminationReason === LeaseTerminationReason.TRANSFERRED
+    ? { label: 'Transferred', tone: 'neutral' }
+    : leaseStatus(lease, { now });
 
 /** The lease document's own status: a signed one reads "Signed" rather than "Active". */
 export const leaseAgreementStatus = (lease: ILeaseStatusInput, now?: number): StatusInfo =>
@@ -569,3 +590,60 @@ export const leaseAttention = ({
 
   return { attention, done };
 };
+
+// ---------------------------------------------------------------------------------------------
+// Documents
+
+/** The file's kind from its name or link, for the tile beside it: PDF, IMG, DOC or FILE. */
+export const fileKind = (doc: { url?: string; title?: string }): string => {
+  let name = (doc.url ?? '').split('?')[0];
+  try {
+    name = decodeURIComponent(name);
+  } catch {
+    // a link with a stray % keeps its raw name
+  }
+  name = name || doc.title || '';
+  const ext = name.indexOf('.') >= 0 ? (name.split('.').pop() as string).toLowerCase() : '';
+  if (ext === 'pdf') return 'PDF';
+  if (['png', 'jpg', 'jpeg', 'gif', 'webp', 'heic'].indexOf(ext) >= 0) return 'IMG';
+  if (['doc', 'docx', 'odt', 'rtf', 'txt'].indexOf(ext) >= 0) return 'DOC';
+  return 'FILE';
+};
+
+/** What a file on the lease is: one the landlord added later, or part of the lease. */
+export const leaseDocumentType = (doc: { tag?: AddedLeaseAgreementDocument }): string =>
+  doc.tag === AddedLeaseAgreementDocument.ADDENDUM ? 'Added document' : 'Lease document';
+
+// ---------------------------------------------------------------------------------------------
+// Reviews
+
+/**
+ * Where one review stage (mid-lease feedback or end-of-lease reviews) stands for the viewer: the
+ * stage itself, the other party's review and the viewer's own. `canWrite` is true when the
+ * viewer can still write theirs (the stage is open for them and they haven't).
+ */
+export const reviewTermStatus = (
+  view: ILeaseReviewTermView,
+  canWrite: boolean,
+  now: number = Date.now(),
+): { stage: StatusInfo; theirs: StatusInfo; mine: StatusInfo } => ({
+  stage: view.revealed
+    ? { label: 'Shared', tone: 'success' }
+    : view.dateDue > now
+      ? { label: `Open until ${formatShortDate(view.dateDue)}`, tone: 'neutral' }
+      : { label: 'Closed', tone: 'neutral' },
+  theirs: view.theirs
+    ? { label: 'Shared', tone: 'success' }
+    : view.theyHaveReviewed
+      ? { label: 'Submitted', tone: 'success' }
+      : view.revealed
+        ? { label: 'Not left', tone: 'neutral' }
+        : { label: 'Not yet', tone: 'neutral' },
+  mine: view.mine
+    ? { label: 'Submitted', tone: 'success' }
+    : canWrite
+      ? { label: 'Waiting on you', tone: 'warning' }
+      : view.revealed
+        ? { label: 'Not left', tone: 'neutral' }
+        : { label: 'Not open', tone: 'neutral' },
+});
