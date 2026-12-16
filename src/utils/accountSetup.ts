@@ -113,3 +113,50 @@ export const getSetupItems = (steps?: IAccountSetupStatus | null): ISetupItem[] 
 /** The gate decision: profile complete and identity verified. */
 export const isSetupComplete = (steps?: IAccountSetupStatus | null): boolean =>
   !!steps?.IDENTITY_VERIFIED && !!steps.USER_PROFILE_COMPLETE;
+
+/** The landlord checklist also needs to know whether the payout (Stripe Connect) account is ready. */
+export interface ILandlordSetupStatus extends IAccountSetupStatus {
+  PAYOUT_ACCT_SETUP?: boolean;
+}
+
+/**
+ * The landlord's dashboard checklist: the two gate steps plus what a landlord needs before rent can
+ * flow, in the order they are done. `hasRental` is true once the landlord has a listing or a lease on
+ * Realhaus (a lease added with "Add existing lease" counts: that landlord is already set up to rent).
+ * Payouts need a verified identity first, because Connect Account sits behind the same gate.
+ */
+export const getLandlordSetupChecklist = (
+  steps: ILandlordSetupStatus | null | undefined,
+  { hasRental }: { hasRental: boolean },
+): ISetupItem[] => {
+  const payoutsDone = !!steps?.PAYOUT_ACCT_SETUP;
+  const identityDone = !!steps?.IDENTITY_VERIFIED;
+
+  const payouts: ISetupItem = {
+    id: 'payouts',
+    title: 'Connect your bank account',
+    detail: payoutsDone
+      ? 'Your bank account is connected. Rent is paid out to it.'
+      : identityDone
+        ? 'This is where your rent is paid out to you.'
+        : 'This is where your rent is paid out to you. Verify your identity first.',
+    done: payoutsDone,
+  };
+
+  const listing: ISetupItem = {
+    id: 'listing',
+    title: 'Add your first listing',
+    detail: hasRental
+      ? 'Your first rental is set up.'
+      : 'List a unit so tenants can find it and apply.',
+    done: hasRental,
+  };
+
+  return [...getSetupChecklist(steps), payouts, listing];
+};
+
+/** What is still left on the landlord's checklist. Empty when the dashboard can show its normal view. */
+export const getLandlordSetupItems = (
+  steps: ILandlordSetupStatus | null | undefined,
+  facts: { hasRental: boolean },
+): ISetupItem[] => getLandlordSetupChecklist(steps, facts).filter((item) => !item.done);
