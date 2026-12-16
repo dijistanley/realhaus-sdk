@@ -15,7 +15,7 @@ src/
   constants/        # Lookup tables and constant values
   enums/            # TypeScript enum definitions
   interfaces/       # TypeScript interface definitions
-  utils/            # Shared rules as pure functions (Auto-Pay, bill payment), used by web, mobile and server
+  utils/            # Shared rules as pure functions (payments, lease details, account setup), used by web, mobile and server
 dist/               # Compiled output (generated, do not edit)
 ```
 
@@ -71,6 +71,9 @@ The SDK covers these core domains:
 | Rent Applications | `interfaces/rentApplication.ts`, `enums/rentApplication.ts` |
 | Wallet & Transactions | `interfaces/wallet.ts`, `enums/wallet.ts` |
 | Auto-Pay & bill payment rules | `utils/autoPay.ts`, `utils/billPayment.ts` |
+| Lease details rules (statuses, attention items, bill grouping, documents, reviews) | `utils/leaseDetails.ts` |
+| Account setup gate & landlord checklist | `utils/accountSetup.ts` |
+| Payout account (Stripe Connect) view | `utils/payouts.ts` |
 | Banking / Stripe PAD | `interfaces/bankAccount.ts`, `enums/bankAccount.ts` |
 | Credit Reports | `interfaces/creditReport.ts`, `enums/creditScore.ts` |
 | Identity Verification | `interfaces/identityVerification.ts`, `enums/identityVerification.ts` |
