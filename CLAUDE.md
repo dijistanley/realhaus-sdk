@@ -74,6 +74,7 @@ The SDK covers these core domains:
 | Lease details rules (statuses, attention items, bill grouping, documents, reviews) | `utils/leaseDetails.ts` |
 | Account setup gate & landlord checklist | `utils/accountSetup.ts` |
 | Payout account (Stripe Connect) view | `utils/payouts.ts` |
+| Transaction titles, explanations and details rows | `utils/transactions.ts` |
 | Banking / Stripe PAD | `interfaces/bankAccount.ts`, `enums/bankAccount.ts` |
 | Credit Reports | `interfaces/creditReport.ts`, `enums/creditScore.ts` |
 | Identity Verification | `interfaces/identityVerification.ts`, `enums/identityVerification.ts` |
