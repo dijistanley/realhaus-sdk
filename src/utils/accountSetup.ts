@@ -69,6 +69,18 @@ export interface IIdentityCheck {
   slow: boolean;
 }
 
+/**
+ * The server's answer to "where does my ID check stand?" (`POST /persona/check-verification`). The
+ * server asks Persona about the user's latest inquiry and, when Persona has a result that the webhook
+ * has not delivered yet, applies it as the webhook would (the apps then see it on the user's profile).
+ * `submission` is set while Persona holds the user's submission without a result, so any device can
+ * show "checking", not only the one the user finished on.
+ */
+export interface IIdentityCheckRefresh {
+  state: IdentityCheckState;
+  submission?: IIdentityCheckSubmission;
+}
+
 /** A check is "slow" after this long. Results usually arrive within a minute or two. */
 export const IDENTITY_CHECK_SLOW_MS = 10 * 60 * 1000;
 /** A submission older than this no longer counts as a check under way. */
